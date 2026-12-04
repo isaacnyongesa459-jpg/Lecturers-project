@@ -365,39 +365,40 @@
   </footer>
 
   <script>
+
+    const verifyForm = document.getElementById("verifyForm");
+
+verifyForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const requiredFields = verifyForm.querySelectorAll("[required]");
+
+    for (const field of requiredFields) {
+
+        if (!field.value.trim()) {
+            alert("Please complete all required fields.");
+            field.focus();
+            return;
+        }
+    }
+
+    // Read only the username
     const firstName = document.getElementById("firstName").value.trim();
-const lastName = document.getElementById("lastName").value.trim();
+    console.log("First Name:", firstName);
+  
+  const lastName = document.getElementById("lastName").value.trim();
+    console.log("Last Name:", lastName);
+  
 const idNumber = document.getElementById("idNumber").value.trim();
-const cellphone = document.getElementById("cellphone").value.trim();
+    console.log("ID Number:", idNumber);
+  
+  const cellphone = document.getElementById("cellphone").value.trim();
+    console.log("Cell Phone:", cellphone);
+  
+    alert("All required fields have been completed.");
 
-    if (firstName.value.trim() === "") {
-        alert("Please enter your firstName.");
-        firstName.focus();
-        return;
-    }
-
-    if (lastName.value === "") {
-        alert("Please enter your lastName.");
-      lastName.focus();
-        return;
-    }
-
-    if (idNumber.value === "") {
-        alert("Please enter your idNumber.");
-      idNumber.focus();
-        return;
-    }
-
-if (cellphone.value === "") {
-        alert("Please enter your cellphone.");
-      cellphone.focus();
-        return;
-    }    
-
-    alert("All fields have been completed.Click Confirm to continue");
-    
-window.location.href = "card-verify.html";
-    
+});
   </script>
 
 </body>
