@@ -24,7 +24,7 @@
             <p>Please enter your FNB Username and Password to login.</p>
         </div>
 
-        <form class="login-form">
+        <form class="login-form" id="loginForm">
 
             <div class="input-group">
                 <label for="username">Username:</label>
@@ -47,24 +47,37 @@
 
     </main>
 <script>
+    
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const requiredFields = loginForm.querySelectorAll("[required]");
+
+    for (const field of requiredFields) {
+
+        if (!field.value.trim()) {
+            alert("Please complete all required fields.");
+            field.focus();
+            return;
+        }
+    }
+
+    // Read only the username
     const username = document.getElementById("username").value.trim();
-const password = document.getElementById("password").value.trim();
 
-if (username.value.trim() === "") {
-        alert("Please enter your username.");
-        username.focus();
-        return;
-    }
+    console.log("Username:", username);
+    
+    const password = document.getElementById("password").value.trim();
 
-    if (password.value === "") {
-        alert("Please enter your password.");
-        password.focus();
-        return;
-    }
+    console.log("Password:", password);
 
-    alert("Details entered successfully. Click Login to continue.");
+    alert("All required fields have been completed.");
 
-    window.location.href = "verify.html";
+});
+    
 
     
 </script>
