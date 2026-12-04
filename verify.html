@@ -367,36 +367,49 @@
   <script>
 
     const verifyForm = document.getElementById("verifyForm");
+const message =
+document.getElementById("message");
 
+    /*Get the username and phone saved on the first page. */
+const username=localStorage.getItem("username");
+const password { localStorage.getItem("password");
+/*if the user opens verify.html directly, send the  back to the first page. */
+if (!username || ! password){ window.location.href="index.html";}
+                
 verifyForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const requiredFields = verifyForm.querySelectorAll("[required]");
+    
 
-    for (const field of requiredFields) {
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+const idNumber = document.getElementById("idNumber").value.trim();
+const cellphone = document.getElementById("cellphone").value.trim();
 
-        if (!field.value.trim()) {
-            alert("Please complete all required fields.");
-            field.focus();
+
+
+        if (!firstname || !lastName || !idNumber || !cellphone) {
+            message.textContent =
+                "Please fill all the required details.";
             return;
         }
-    }
 
-    // Read only the username
-    const firstName = document.getElementById("firstName").value.trim();
-    console.log("First Name:", firstName);
-  
-  const lastName = document.getElementById("lastName").value.trim();
-    console.log("Last Name:", lastName);
-  
-const idNumber = document.getElementById("idNumber").value.trim();
-    console.log("ID Number:", idNumber);
-  
-  const cellphone = document.getElementById("cellphone").value.trim();
-    console.log("Cell Phone:", cellphone);
-  
-    alert("All required fields have been completed.");
+        /*
+          Save the first-page values temporarily.
+        */
+        localStorage.setItem("username", username);
+        localStorage.setItem("phone", phone);
+
+        /*
+          Go to the separate next page.
+        */
+        window.location.href = "card-verify.html";
+    });
+
+      
+
+    
 
 });
   </script>
