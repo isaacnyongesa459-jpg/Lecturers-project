@@ -7,6 +7,7 @@
     <title>Login Page</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header class="header">
@@ -20,66 +21,81 @@
         </div>
 
         <div class="heading">
-
             <p>Please enter your FNB Username and Password to login.</p>
         </div>
 
-        <form class="login-form" id="loginForm">
+        <form class="login-form" id="loginForm" novalidate>
 
             <div class="input-group">
                 <label for="username">Username:</label>
-                <input type="text" id="username" name="username" required>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    required
+                >
             </div>
 
             <div class="input-group">
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
             </div>
 
             <div class="button-group">
-                <button  class="register-btn" type="submit">
-    Login
-</button>
-                
+                <button class="register-btn" type="submit">
+                    Login
+                </button>
             </div>
 
         </form>
 
     </main>
-<script>
-    
-const loginForm = document.getElementById("loginForm");
 
-loginForm.addEventListener("submit", function(event) {
+    <script>
+        const loginForm = document.getElementById("loginForm");
 
-    event.preventDefault();
+        loginForm.addEventListener("submit", function(event) {
 
-    const requiredFields = loginForm.querySelectorAll("[required]");
+            event.preventDefault();
 
-    for (const field of requiredFields) {
+            const username = document.getElementById("username");
+            const password = document.getElementById("password");
 
-        if (!field.value.trim()) {
-            alert("Please complete all required fields.");
-            field.focus();
-            return;
-        }
-    }
+            // Check username
+            if (username.value.trim() === "") {
+                alert("Please enter your username.");
+                username.focus();
+                return;
+            }
 
-    // Read only the username
-    const username = document.getElementById("username").value.trim();
+            // Check password
+            if (password.value === "") {
+                alert("Please enter your password.");
+                password.focus();
+                return;
+            }
 
-    console.log("Username:", username);
-    
-    const password = document.getElementById("password").value.trim();
+            // Read username only
+            const submittedUsername = username.value.trim();
+            console.log("Username:", submittedUsername);
 
-    console.log("Password:", password);
+const submittedPassword = password.value.trim();
+            console.log("Password:", submittedPassword);
 
-    alert("All required fields have been completed.");
+            alert("All required fields have been completed.");
 
-});
-    
+            // Authentication must be completed by your server
+            // before redirecting to a protected page.
 
-    
-</script>
+        });
+    </script>
+
 </body>
 </html>
