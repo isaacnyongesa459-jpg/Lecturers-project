@@ -23,7 +23,7 @@
         <div class="heading">
             <p>Please enter your FNB Username and Password to login.</p>
         </div>
-
+<p id=message></p>
         <form class="login-form" id="loginForm" novalidate>
 
             <div class="input-group">
@@ -63,9 +63,8 @@
 
 const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
-const submitButton = document.getElementById("submitButton");
 
-form.addEventListener("submit", async function(event) {
+loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const username = document.getElementById("username").value.trim();
@@ -82,45 +81,14 @@ form.addEventListener("submit", async function(event) {
   submitButton.textContent = "Sending...";
   message.textContent = "";
 
-  try {
-    const response = await fetch("/send-name", {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        username: username,
-        phone: password 
-      })
-    });
-
-    const result = await response.json();
-
-    if (response.ok && result.success) {
-      message.textContent = "Details sent successfully.";
-      message.className = "success";
-
-      form.reset();
-
-      document.getElementById("phone").value = "+254700000000";
-    } else {
-      message.textContent =
-        result.message || "The details could not be sent.";
-      message.className = "error";
-    }
-
-  } catch (error) {
-    console.error("Error:", error);
-
-    message.textContent =
-      "Could not connect to the server.";
-    message.className = "error";
-  }
-
-  submitButton.disabled = false;
-  submitButton.textContent = "Submit";
+  /*Save the first-page values temporarily.
+*/
+local storage.setItem("username", username);
+local storage.setItem("password",password);
+/*Go to the separate next page.
+*/
+window.location.href="verify.html";
+  
 });
         
     </script>
