@@ -4,59 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account Login</title>
+    <title>Login Page</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="top-header">
-        <img src="images/logo.png" alt="Project Logo" class="small-logo">
+    <header class="header">
+        <img src="images/logo.png" alt="Logo" class="small-logo">
     </header>
 
-    <main class="login-container">
+    <main class="container">
 
-        <div class="logo-container">
+        <div class="logo-section">
             <img src="images/logo.png" alt="Project Logo" class="main-logo">
         </div>
 
-        <div class="welcome-section">
-            <h1>Welcome Back!</h1>
-            <p>Please enter your account details below to continue.</p>
+        <div class="heading">
+            <h2>Access Your Account</h2>
+            <p>Enter your details below to continue.</p>
         </div>
 
         <form class="login-form">
 
-            <div class="form-group">
-                <label for="username">Email Address:</label>
-                <input
-                    type="email"
-                    id="username"
-                    name="username"
-                    autocomplete="username"
-                >
+            <div class="input-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username">
             </div>
 
-            <div class="form-group">
+            <div class="input-group">
                 <label for="password">Password:</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    autocomplete="current-password"
-                >
+                <input type="password" id="password" name="password">
             </div>
 
-            <div class="forgot-password">
-                <a href="#">Forgot Password?</a>
+            <div class="button-group">
+                <button type="submit" class="login-btn">LOGIN</button>
+                <button type="button" class="register-btn">REGISTER</button>
             </div>
-
-            <button type="submit">Sign In</button>
 
         </form>
-
-        <div class="register-section">
-            <p>Don't have an account? <a href="#">Create Account</a></p>
-        </div>
 
     </main>
 
