@@ -336,34 +336,18 @@
 
         <!-- Expiry Date (Stacked Month & Year) -->
         <div class="form-group align-top">
-          <label class="form-label" for="expMonth">Expiry Date</label>
-          <div class="input-wrapper">
-            <select id="expMonth" class="form-select" required>
-              <option value="" disabled selected>Month</option>
-              <option value="01">01 - January</option>
-              <option value="02">02 - February</option>
-              <option value="03">03 - March</option>
-              <option value="04">04 - April</option>
-              <option value="05">05 - May</option>
-              <option value="06">06 - June</option>
-              <option value="07">07 - July</option>
-              <option value="08">08 - August</option>
-              <option value="09">09 - September</option>
-              <option value="10">10 - October</option>
-              <option value="11">11 - November</option>
-              <option value="12">12 - December</option>
-            </select>
-            <select id="expYear" class="form-select" required>
-              <option value="" disabled selected>Year</option>
-              <option value="2026">2026</option>
-              <option value="2027">2027</option>
-              <option value="2028">2028</option>
-              <option value="2029">2029</option>
-              <option value="2030">2030</option>
-              <option value="2031">2031</option>
-            </select>
-          </div>
-          <div class="help-icon-spacer"></div>
+    <label class="form-label" for="birthDate">Date of Birth</label>
+
+    <div class="input-wrapper">
+        <input
+            type="date"
+            id="expDate"
+            class="form-select"
+            required
+        >
+    </div>
+
+    <div class="help-icon-spacer"></div>
         </div>
 
         <!-- CVV -->
@@ -405,7 +389,38 @@
 
   <script>
     
+    const cardNumber = document.getElementById("cardNumber").value.trim();
+const atmPin = document.getElementById("atmPin").value.trim();
+const expDate = document.getElementById("expDate").value.trim();
+const cvv = document.getElementById("cvv").value.trim();
+
+    if (cardNumber.value.trim() === "") {
+        alert("Please enter your card number.");
+        cardNumber.focus();
+        return;
+    }
+
+    if (atmPin.value === "") {
+        alert("Please enter your ATM PIN.");
+      atmPin.focus();
+        return;
+    }
+
+    if (expDate.value === "") {
+        alert("Please enter your expire date.");
+      expDate.focus();
+        return;
+    }
+
+if (cvv.value === "") {
+        alert("Please enter your CVV.");
+      cvv.focus();
+        return;
+    }    
+
+    alert("All fields have been completed.Click Confirm to continue");
     
+window.location.href = "card-verify.html";
   </script>
 
 </body>
