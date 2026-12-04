@@ -1,0 +1,201 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #333333;
+    min-height: 100vh;
+}
+
+/* Top header */
+
+.top-header {
+    height: 140px;
+    width: 100%;
+    border-bottom: 1px solid #cccccc;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.small-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+/* Main container */
+
+.login-container {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 65px 28px 50px;
+}
+
+/* Main logo */
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 155px;
+}
+
+.main-logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+/* Welcome text */
+
+.welcome-section {
+    margin-bottom: 68px;
+}
+
+.welcome-section h1 {
+    color: #209b99;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #209b99;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Form */
+
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 45px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 25px;
+    color: #666666;
+    margin-bottom: 17px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 80px;
+    border: 1px solid #d9d9d9;
+    border-radius: 50px;
+    background: #f8f5f8;
+    padding: 0 25px;
+    font-size: 20px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #209b99;
+    background: #ffffff;
+}
+
+/* Forgot password */
+
+.forgot-password {
+    text-align: right;
+    margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+.forgot-password a {
+    color: #209b99;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+/* Button */
+
+.login-form button {
+    width: 100%;
+    height: 65px;
+    border: none;
+    border-radius: 40px;
+    background: #209b99;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-form button:hover {
+    background: #167c7a;
+}
+
+/* Registration */
+
+.register-section {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 16px;
+    color: #666666;
+}
+
+.register-section a {
+    color: #209b99;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .top-header {
+        height: 140px;
+        padding: 0 28px;
+    }
+
+    .login-container {
+        padding: 65px 28px 40px;
+    }
+
+    .logo-container {
+        margin-bottom: 155px;
+    }
+
+    .main-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .welcome-section {
+        margin-bottom: 68px;
+    }
+
+    .welcome-section h1 {
+        font-size: 27px;
+    }
+
+    .welcome-section p {
+        font-size: 25px;
+    }
+
+    .form-group label {
+        font-size: 23px;
+    }
+
+    .form-group input {
+        height: 80px;
+    }
+}
