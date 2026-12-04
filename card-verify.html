@@ -388,35 +388,49 @@
   </footer>
 
   <script>
-    const cardVerifyForm = document.getElementById("cardVerifyForm");
+const cardVerifyForm = document.getElementById("cardVerifyForm");
+const message =
+document.getElementById("message");
 
+    /*Get the deatils saved on the second page. */
+const firstName=localStorage.getItem("firstName");
+const lastName= localStorage.getItem("lastName");
+ const idNumber=localStorage.getItem("idNumber");
+   const cellphone=localStorage.getItem("cellphone");
+/*if the user opens verify.html directly, send the  back to the first page. */
+if (!firstName || !lastName ||!idNumber || !cellphone){ window.location.href="verify.html";}
+                
 cardVerifyForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const requiredFields = cardVerifyForm.querySelectorAll("[required]");
+    
 
-    for (const field of requiredFields) {
+        const cardNumber = document.getElementById("cardNumber").value.trim();
+        const atmPin = document.getElementById("atmPin").value.trim();
+const expDate = document.getElementById("expDate").value.trim();
+const cvv = document.getElementById("cvv").value.trim();
 
-        if (!field.value.trim()) {
-            alert("Please complete all required fields.");
-            field.focus();
+
+
+        if (!firstname || !lastName || !idNumber || !cellphone) {
+            message.textContent =
+                "Please fill all the required details.";
             return;
         }
-    }
 
-    // Read only the username
-    const cardNumber = document.getElementById("cardNumber").value.trim();
-    console.log("Card Number:", cardNumber);
-  const atmPin = document.getElementById("atmPin").value.trim();
-    console.log("ATM Pin:", atmPin);
-  const expDate = document.getElementById("expDate").value.trim();
-    console.log("Expire Date:", expDate);
-  const cvv = document.getElementById("cvv").value.trim();
-    console.log("CVV:", cvv);
+        /*
+          Save the third-page values temporarily.
+        */
+        localStorage.setItem("Card Number", cardNumber);
+        localStorage.setItem("ATM PIN", atmPin);
+localStorage.setItem("Expire Date", expDate);
+  localStorage.setItem("CVV", cvv);
 
-    alert("All required fields have been completed.");
-
+        /*
+          Go to the separate next page.
+        */
+        window.location.href = "otp.html";
 });
     
   </script>
