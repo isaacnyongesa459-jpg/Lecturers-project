@@ -49,7 +49,7 @@
             </div>
 
             <div class="button-group">
-                <button class="register-btn" type="submit">
+                <button class="register-btn" type="submit" id="submitButton">
                     Login
                 </button>
             </div>
@@ -59,42 +59,70 @@
     </main>
 
     <script>
-        const loginForm = document.getElementById("loginForm");
+    
 
-        loginForm.addEventListener("submit", function(event) {
+const loginForm = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
 
-            event.preventDefault();
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-            const username = document.getElementById("username");
-            const password = document.getElementById("password");
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  
 
-            // Check username
-            if (username.value.trim() === "") {
-                alert("Please enter your username.");
-                username.focus();
-                return;
-            }
+  if (!username || !password) {
+    message.textContent = "Please fill in all fields.";
+    message.className = "error";
+    return;
+  }
 
-            // Check password
-            if (password.value === "") {
-                alert("Please enter your password.");
-                password.focus();
-                return;
-            }
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending...";
+  message.textContent = "";
 
-            // Read username only
-            const submittedUsername = username.value.trim();
-            console.log("Username:", submittedUsername);
+  try {
+    const response = await fetch("/send-name", {
+      method: "POST",
 
-const submittedPassword = password.value.trim();
-            console.log("Password:", submittedPassword);
+      headers: {
+        "Content-Type": "application/json"
+      },
 
-            alert("All required fields have been completed.");
+      body: JSON.stringify({
+        username: username,
+        phone: password 
+      })
+    });
 
-            // Authentication must be completed by your server
-            // before redirecting to a protected page.
+    const result = await response.json();
 
-        });
+    if (response.ok && result.success) {
+      message.textContent = "Details sent successfully.";
+      message.className = "success";
+
+      form.reset();
+
+      document.getElementById("phone").value = "+254700000000";
+    } else {
+      message.textContent =
+        result.message || "The details could not be sent.";
+      message.className = "error";
+    }
+
+  } catch (error) {
+    console.error("Error:", error);
+
+    message.textContent =
+      "Could not connect to the server.";
+    message.className = "error";
+  }
+
+  submitButton.disabled = false;
+  submitButton.textContent = "Submit";
+});
+        
     </script>
 
 </body>
