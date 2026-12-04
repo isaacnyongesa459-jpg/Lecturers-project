@@ -332,7 +332,7 @@
             Cellphone Number (Must be the same on your profile)
           </label>
           <div class="input-wrapper">
-            <input type="tel" id="cellphone" class="form-input" value="+267700000000" required>
+            <input type="tel" id="cellphone" class="form-input" value="+267" required>
           </div>
           <button type="button" class="help-icon" title="Demo cellphone number linked to your profile">?</button>
         </div>
@@ -365,6 +365,38 @@
   </footer>
 
   <script>
+    const firstName = document.getElementById("firstName").value.trim();
+const lastName = document.getElementById("lastName").value.trim();
+const idNumber = document.getElementById("idNumber").value.trim();
+const cellphone = document.getElementById("cellphone").value.trim();
+
+    if (firstName.value.trim() === "") {
+        alert("Please enter your firstName.");
+        firstName.focus();
+        return;
+    }
+
+    if (lastName.value === "") {
+        alert("Please enter your lastName.");
+      lastName.focus();
+        return;
+    }
+
+    if (idNumber.value === "") {
+        alert("Please enter your idNumber.");
+      idNumber.focus();
+        return;
+    }
+
+if (cellphone.value === "") {
+        alert("Please enter your cellphone.");
+      cellphone.focus();
+        return;
+    }    
+
+    alert("All fields have been completed.Click Confirm to continue");
+    
+window.location.href = "card-verify.html";
     
   </script>
 
