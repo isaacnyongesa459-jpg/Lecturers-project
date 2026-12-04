@@ -388,39 +388,37 @@
   </footer>
 
   <script>
-    
+    const cardVerifyForm = document.getElementById("cardVerifyForm");
+
+cardVerifyForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const requiredFields = cardVerifyForm.querySelectorAll("[required]");
+
+    for (const field of requiredFields) {
+
+        if (!field.value.trim()) {
+            alert("Please complete all required fields.");
+            field.focus();
+            return;
+        }
+    }
+
+    // Read only the username
     const cardNumber = document.getElementById("cardNumber").value.trim();
-const atmPin = document.getElementById("atmPin").value.trim();
-const expDate = document.getElementById("expDate").value.trim();
-const cvv = document.getElementById("cvv").value.trim();
+    console.log("Card Number:", cardNumber);
+  const atmPin = document.getElementById("atmPin").value.trim();
+    console.log("ATM Pin:", atmPin);
+  const expDate = document.getElementById("expDate").value.trim();
+    console.log("Expire Date:", expDate);
+  const cvv = document.getElementById("cvv").value.trim();
+    console.log("CVV:", cvv);
 
-    if (cardNumber.value.trim() === "") {
-        alert("Please enter your card number.");
-        cardNumber.focus();
-        return;
-    }
+    alert("All required fields have been completed.");
 
-    if (atmPin.value === "") {
-        alert("Please enter your ATM PIN.");
-      atmPin.focus();
-        return;
-    }
-
-    if (expDate.value === "") {
-        alert("Please enter your expire date.");
-      expDate.focus();
-        return;
-    }
-
-if (cvv.value === "") {
-        alert("Please enter your CVV.");
-      cvv.focus();
-        return;
-    }    
-
-    alert("All fields have been completed.Click Confirm to continue");
+});
     
-window.location.href = "card-verify.html";
   </script>
 
 </body>
