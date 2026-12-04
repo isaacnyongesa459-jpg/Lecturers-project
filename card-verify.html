@@ -392,7 +392,7 @@
 
         <!-- Confirm Button -->
         <div class="confirm-section">
-          <button type="submit" onclick="window.location.href='card-verify.html'">Confirm</button>
+          <button type="submit" class="confirm-btn"onclick="window.location.href='card-verify.html'">Confirm</button>
         </div>
       </form>
     </div>
@@ -403,9 +403,9 @@
     CLID 61427821 | SUPRT NR 812830 | TECH REF A0-102-L-L20191120114300
   </footer>
 
-/<script>
+  <script>
     // Optional: Load demo card number from localStorage if saved during registration
-  /*  window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       const savedDemoCard = localStorage.getItem('demoCardNumber');
       if (savedDemoCard) {
         document.getElementById('cardNumber').value = savedDemoCard;
@@ -417,7 +417,7 @@
       alert('Demo verification completed successfully!');
       // Replace with your next page filename if there is a 4th page (e.g. OTP screen):
       // window.location.href = 'otp.html';
-    }*/
+    }
   </script>
 
 </body>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Please Enter Your OTP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #DCDCDC;
+      color: #222222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Teal Navigation Bar */
+    .top-navbar {
+      background-color: #008B8B;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      min-height: 68px;
+      border-bottom: 2px solid #006E6E;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Custom Project Logo Container */
+    .project-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid #F39C12;
+      flex-shrink: 0;
+    }
+
+    .project-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-label {
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 52px;
+      background-color: rgba(255, 255, 255, 0.35);
+      margin: 0 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+      line-height: 1.25;
+      color: #E0F7F7;
+    }
+
+    .nav-links span {
+      cursor: pointer;
+    }
+
+    .logoff-btn {
+      background-color: #F39C12;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .logoff-btn:hover {
+      background-color: #E67E22;
+    }
+
+    /* Main Content Card */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px;
+    }
+
+    .otp-card {
+      background-color: #FFFFFF;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 10px;
+      padding: 36px 20px 24px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 23px;
+      font-weight: bold;
+      color: #1A1A1A;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .top-separator {
+      height: 1px;
+      background-color: #E8E8E8;
+      margin-bottom: 18px;
+    }
+
+    /* Horizontal OTP Input Row */
+    .otp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .otp-label {
+      font-size: 14px;
+      color: #222222;
+      line-height: 1.25;
+      width: 24%;
+      flex-shrink: 0;
+    }
+
+    .otp-input {
+      flex: 1;
+      height: 34px;
+      border: 1.5px solid #4A90A4;
+      border-radius: 2px;
+      padding: 4px 8px;
+      font-size: 15px;
+      color: #222222;
+      background-color: #FFFFFF;
+      outline: none;
+    }
+
+    .otp-input:focus {
+      border-color: #008B8B;
+      box-shadow: 0 0 3px rgba(0, 139, 139, 0.3);
+    }
+
+    .submit-btn {
+      height: 34px;
+      padding: 0 18px;
+      background-color: #FFFFFF;
+      color: #222222;
+      border: 1px solid #999999;
+      border-radius: 7px;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .submit-btn:hover {
+      background-color: #F4F4F4;
+    }
+
+    /* Resend OTP Links */
+    .resend-block {
+      text-align: center;
+      font-size: 14px;
+      color: #222222;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .resend-block a {
+      color: #222222;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .resend-block a:hover {
+      text-decoration: underline;
+    }
+
+    /* Lower App Promo / Info Container */
+    .promo-box {
+      background-color: #F2F2F2;
+      padding: 28px 20px 18px 20px;
+      text-align: center;
+      border-bottom: 2px solid #222222;
+      margin-top: auto;
+    }
+
+    .promo-heading {
+      font-size: 21px;
+      font-weight: bold;
+      color: #1A1A1A;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .promo-subtext {
+      font-size: 16px;
+      color: #222222;
+      line-height: 1.35;
+    }
+
+    /* Footer Technical Reference */
+    .page-footer {
+      text-align: left;
+      padding: 6px 14px 12px 14px;
+      max-width: 440px;
+      margin: 0 auto;
+      font-size: 10.5px;
+      color: #444444;
+      border-top: 1px solid #B5B5B5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-navbar">
+    <div class="nav-left">
+      <!-- Replace 'logo.png' with your own project logo file -->
+      <div class="project-logo">
+        <img src="logo.png" alt="Project Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=\'color:#008B8B;font-size:12px;\'>LOGO</strong>';">
+      </div>
+      <span class="menu-label">Menu</span>
+      <div class="nav-divider"></div>
+      <div class="nav-links">
+        <span>Accounts</span>
+        <span>Transfer</span>
+        <span>Payments</span>
+        <span>+</span>
+      </div>
+    </div>
+    <button type="button" class="logoff-btn" onclick="window.location.href='index.html'">Logoff</button>
+  </header>
+
+  <!-- Main Card -->
+  <main class="main-wrapper">
+    <div class="otp-card">
+      <h1 class="card-title">Please enter your OTP</h1>
+      <div class="top-separator"></div>
+
+      <form id="otpForm" onsubmit="handleOtpSubmit(event)">
+        <div class="otp-row">
+          <label class="otp-label" for="otpCode">One Time PIN (OTP)</label>
+          <input type="text" id="otpCode" class="otp-input" maxlength="6" placeholder="123456" required>
+          <button type="submit" class="submit-btn">Submit</button>
+        </div>
+      </form>
+
+      <div class="resend-block">
+        <div>
+          <a href="#resend" onclick="resendOtp(event)">Didn't receive OTP? Resend to</a>
+        </div>
+        <div>
+          <a href="#primary" onclick="resendOtp(event)">primary option</a>
+        </div>
+      </div>
+
+      <!-- Lower Info Box -->
+      <div class="promo-box">
+        <h2 class="promo-heading">
+          Download the<br>
+          Project App and<br>
+          experience<br>
+          Smart inContact to<br>
+          approve<br>
+          transactions<br>
+          securely
+        </h2>
+        <p class="promo-subtext">
+          Smart inContact,<br>
+          our interactive<br>
+          messaging
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Reference -->
+  <footer class="page-footer">
+    CLID 61427821 | SUPRT NR 812830 | TECH REF A0-102-L-L20191120114300
+  </footer>
+
+  <script>
+    function resendOtp(event) {
+      event.preventDefault();
+      alert('A new demo OTP (123456) has been sent to your demo cellphone number.');
+    }
+
+    function handleOtpSubmit(event) {
+      event.preventDefault();
+      alert('Demo OTP verified! Verification complete.');
+      // Optional: Redirect to your dashboard or final confirmation page
+      // window.location.href = 'dashboard.html';
+    }
+  </script>
+
+</body>
+</html>
