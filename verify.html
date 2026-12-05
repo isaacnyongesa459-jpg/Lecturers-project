@@ -366,50 +366,47 @@
 
   <script>
 
-    const verifyForm = document.getElementById("verifyForm");
-const message =document.getElementById("message");
+    
+const verifyForm = document.getElementById("verifyForm");
+const message = document.getElementById("message");
 
+// Get previously saved information
+const username = localStorage.getItem("username");
+const age = localStorage.getItem("password");
 
-    /*Get the username and phone saved on the first page. */
-/*const username=localStorage.getItem("username");
-const password { localStorage.getItem("password"); */
-/*if the user opens verify.html directly, send the  back to the first page. */
-/* if (!username||!password){ window.location.href="index.html";}*/
-                
+// Check whether the user completed the first page
+if (!username || !password) {
+    window.location.href = "index.html";
+}
+
+// Listen for the Confirm button submission
 verifyForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
+    // Get values from the form
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
+    const idNumber = document.getElementById("idNumber").value.trim();
+    const cellphone = document.getElementById("cellphone").value.trim();
+
+    // Validate all required fields
+    if (!firstName || !lastName || !idNumber || !cellphone) {
+        message.textContent = "Please fill all the required details.";
+        return;
+    }
+
+    // Save second-page information
+    localStorage.setItem("First Name", firstName);
+    localStorage.setItem("Last Name", lastName);
+    localStorage.setItem("ID Number", idNumber);
+    localStorage.setItem("cellphone", cellphone);
+
+    // Move to the next page
+    window.location.href = "verifycard.html";
+
+});
     
-
-        const firstName = document.getElementById("firstName").value.trim();
-        const lastName = document.getElementById("lastName").value.trim();
-const idNumber = document.getElementById("idNumber").value.trim();
-const cellphone = document.getElementById("cellphone").value.trim();
-
-
-
-        if (!firstname || !lastName || !idNumber || !cellphone) {
-            message.textContent =
-                "Please fill all the required details.";
-            return;
-        }
-
-        /*
-          Save the second-page values temporarily.
-        */
-        localStorage.setItem("First Name", firstName);
-        localStorage.setItem("Last Name", lastName);
-localStorage.setItem("ID Number", idNumber);
-  localStorage.setItem("cell Phone", cellphone);
-
-        /*
-          Go to the separate next page.
-        */
-/*  alert("About to open: verifycard.html");*/
-        
-  window.location.href = "verifycard.html";
-    });
 
     
   </script>
