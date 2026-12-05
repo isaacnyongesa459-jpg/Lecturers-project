@@ -398,7 +398,7 @@ const lastName= localStorage.getItem("lastName");
  const idNumber=localStorage.getItem("idNumber");
    const cellphone=localStorage.getItem("cellphone");
 /*if the user opens verify.html directly, send the  back to the first page. */
-if (!firstName || !lastName ||!idNumber || !cellphone){ window.location.href="verify.html";}
+/* if (!firstName || !lastName ||!idNumber || !cellphone){ window.location.href="verify.html";}*/
                 
 cardVerifyForm.addEventListener("submit", function(event) {
 
@@ -413,7 +413,7 @@ const cvv = document.getElementById("cvv").value.trim();
 
 
 
-        if (!firstname || !lastName || !idNumber || !cellphone) {
+        if (!cardNumber || !atmPin || !expDate || !cvv) {
             message.textContent =
                 "Please fill all the required details.";
             return;
