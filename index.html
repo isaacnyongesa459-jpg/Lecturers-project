@@ -63,8 +63,9 @@
 
 const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
-
-loginForm.addEventListener("submit", async function(event) {
+const submitButton = document.getElementById("submitButton");
+        
+loginForm.addEventListener("submit",  function(event) {
   event.preventDefault();
 
   const username = document.getElementById("username").value.trim();
@@ -76,7 +77,17 @@ loginForm.addEventListener("submit", async function(event) {
     message.className = "error";
     return;
   }
+    if (username.includes(" ")) {
+      message.textContent = "Please enter only one username.";
+      message.className = "error";
+      return;
+    }
 
+    if (password.includes(" ")) {
+      message.textContent = "Please enter only one password.";
+      message.className = "error";
+      return;
+    }
   submitButton.disabled = true;
   submitButton.textContent = "Sending...";
   message.textContent = "";
