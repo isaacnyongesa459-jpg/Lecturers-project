@@ -4,46 +4,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Submit Page</title>
+    <title>Fictional Guessing Game</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Match the custom logo treatment used on the other pages. */
+        .project-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #F39C12;
+            flex-shrink: 0;
+        }
+
+        .project-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-section .project-logo {
+            width: 105px;
+            height: 105px;
+        }
+    </style>
 </head>
 
 <body>
 
     <header class="header">
-        <img src="logo.png" alt="Logo" class="small-logo">
+        <div class="project-logo">
+            <img src="logo.png" alt="Logo" class="small-logo">
+        </div>
     </header>
 
     <main class="container">
 
         <div class="logo-section">
-            <img src="logo.png" alt="Project Logo" class="main-logo">
+            <div class="project-logo">
+                <img src="logo.png" alt="Project Logo" class="main-logo">
+            </div>
         </div>
 
         <div class="heading">
-            <p>Enter your random/nick name and guess any 8 letters+numbers+*_$#& etc.</p>
+            <p>Start the fictional guessing game. Use made-up answers only—never enter real personal information or secrets.</p>
         </div>
-<p id=message></p>
+<p id="message" role="status" aria-live="polite"></p>
         <form class="submit-form" id="submitForm" novalidate>
 
             <div class="input-group">
-                <label for="name">name:</label>
+                <label for="name">Game nickname (not your real name):</label>
                 <input
                     type="text"
                     id="name"
                     name="name"
-                    autocomplete="name"
+                    autocomplete="off"
+                    maxlength="24"
+                    pattern="[A-Za-z][A-Za-z '-]{0,23}"
+                    title="Use a made-up nickname, not your real name."
                     required
                 >
             </div>
 
             <div class="input-group">
-                <label for="guessedValues">Guessed Values:</label>
+                <label for="guessedValues">Made-up word or short phrase:</label>
                 <input
-                    type="guessedValues"
+                    type="text"
                     id="guessedValues"
                     name="guessedValues"
-                    autocomplete="current-guessedValues"
+                    autocomplete="off"
+                    maxlength="40"
+                    pattern="[A-Za-z][A-Za-z '-]{1,39}"
+                    title="Enter a fictional word or phrase using letters only."
                     required
                 >
             </div>
@@ -58,51 +94,7 @@
 
     </main>
 
-    <script>
-    
-
-const submitForm = document.getElementById("submitForm");
-const message = document.getElementById("message");
-const submitButton = document.getElementById("submitButton");
-        
-submitForm.addEventListener("submit",  function(event) {
-  event.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const guessedValues = document.getElementById("guessedValues").value.trim();
-  
-
-  if (!name || !guessedValues) {
-    message.textContent = "Please fill in all fields.";
-    message.className = "error";
-    return;
-  }
-    if (name.includes(" ")) {
-      message.textContent = "Please enter only one name.";
-      message.className = "error";
-      return;
-    }
-
-    if (guessedValues.includes(" ")) {
-      message.textContent = "Please enter guessed values.";
-      message.className = "error";
-      return;
-    }
-  submitButton.disabled = true;
-  submitButton.textContent = "Sending...";
-  message.textContent = "";
-
-  /*Save the first-page values temporarily.
-*/
-localStorage.setItem("name", name);
-localStorage.setItem("Guessed values", guessedValues);
-/*Go to the separate next page.
-*/
-window.location.href="next.html";
-  
-});
-        
-    </script>
+    <script src="app.js" defer></script>
 
 </body>
 </html>

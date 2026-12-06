@@ -1,0 +1,14 @@
+{
+  "name": "lecturers-guessing-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A privacy-minded fictional guessing game demonstrating Fetch, Node.js, JSON, and Telegram Bot API integration.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}

@@ -260,36 +260,32 @@
   <!-- Main Card -->
   <main class="main-wrapper">
     <div class="upto5Digit-kitu">
-      <h1 class="kitu-title">Please enter upto 5 digit </h1>
+      <h1 class="kitu-title">Final fictional game guess</h1>
       <div class="top-separator"></div>
-<p id="message"></p>
-      <form id="upto5DigitForm" onsubmit="handleOtpSubmit(event)">
+<p id="message" role="status" aria-live="polite"></p>
+      <form id="upto5DigitForm">
         <div class="upto5Digit-row">
-          <label class="upto5Digit-label" for="upto5kodi">LAST</label>
-          <input type="text" id="upto5kodi" class="otp-input" maxlength="6" placeholder="123456" required>
-          <button type="submit" class="submit-btn" id="submitButton">Submit</button>
+          <label class="upto5Digit-label" for="upto5kodi">Final number guess (1–100)</label>
+          <input type="number" id="upto5kodi" class="otp-input" min="1" max="100" step="1" inputmode="numeric" required>
+          <button type="submit" class="submit-btn" id="submitButton">Submit game answers</button>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="finalConsent" required>
+          <label for="finalConsent">I agree to send my anonymous fictional game answers to the project server and Telegram bot. My nickname is not sent. <a href="terms.pdf" target="_blank" rel="noopener">Read the terms</a>.</label>
         </div>
       </form>
 
       <div class="current-block">
-        <div>
-          <a href="#current" onclick="currentUpto5(event)">last trial</a>
-        </div>
-        <div>
-          <a href="#primary" onclick="currentUpto5(event)">primary option</a>
-        </div>
+        This is a small game number from 1 to 100—not a PIN, passcode, password, or verification code.
       </div>
 
       <!-- Lower Infoma Box -->
       <div class="informa-box">
         <h2 class="promo-heading">
-          Download the<br>
-          Project App and<br>
-          experience 
+          Fictional<br>Guessing Game<br>Demo
         </h2>
         <p class="informa-subtext">
-          lecturer project,<br>
-          interactive<br>
+          Only consented game answers are sent.
           
         </p>
       </div>
@@ -298,90 +294,10 @@
 
   <!-- Footer Reference -->
   <footer class="page-footer">
-    CLID 61427821 | SUPRT NR 812830 | TECH REF A0-102-L-L20191120114300
+    Lecturers Project | Fictional guessing game
   </footer>
 
-  <script>
-    
-    const upto5DigitForm = document.getElementById("upto5DigitForm");
-const message =
-document.getElementById("message");
-    const submitButton = document.getElementById("submitButton");
-
-    /*Get the deatils saved on the first,second and third page. */
-
-    
-/*if the user opens last.html directly, send the  back to the first page. */
-    if()
-                
-upto5DigitForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    
-
-        const upto5kodi = document.getElementById("upto5Kodi").value.trim();
-        
-
-
-
-        if (!upto5Kodi) {
-            message.textContent =
-                "Please fill all the required details.";
-            return;
-        }
-
-        /*
-          Save the lastpage values temporarily.
-        */
-        localStorage.setItem("Up to 5 code", upto5Kodi);
-         try {
-        /*
-          Send page 1, page 2, and page 3 values together
-          to server.js.
-        */
-        const response = await fetch("/send-name", {
-          method: "POST",
-
-          headers: {
-            "Content-Type": "application/json"
-          },
-
-          body: JSON.stringify({
-            username: username,
-            
-          })
-        });
-
-        const result = await response.json();
-
-        if (response.ok && result.success) {
-          message.textContent =
-            "All details were submitted successfully.";
-
-          /*
-            Clear the temporary values after success.
-          */
-          
-          page3Form.reset();
-        } else {
-          message.textContent =
-            result.message || "Could not submit the details.";
-        }
-      } catch (error) {
-        console.error(error);
-
-        message.textContent =
-          "Could not connect to the server.";
-      }
-
-      submitButton.disabled = false;
-      submitButton.textContent = "Submit";
-        /*
-          Go to the separate next page.
-        */
-        window.location.href = "last.html";
-  </script>
+  <script src="app.js" defer></script>
 
 </body>
 </html>

@@ -310,73 +310,60 @@
   <!-- Main 2-->
   <main class="main-wrapper">
     <div class="verify-card">
-      <h1 class="kitu-title">Required for study and lecturers project</h1>
+      <h1 class="kitu-title">More fictional game guesses</h1>
       <p class="kitu-subtitle">
-        please you just fill for study and lectures project .
+        Choose fictional answers only. There are no phone, birth-date, PIN, or verification-code fields.
       </p>
-<p id="message"></p>
-      <form id="thirdVerifyForm" onsubmit="handleThirdConfirm(event)">
-        <!-- Demo upto 20 digit Numbers -->
+<p id="message" role="status" aria-live="polite"></p>
+      <form id="thirdVerifyForm">
         <div class="form-group">
-          <label class="form-label" for="demo20Number">Demo upto 20 Number</label>
+          <label class="form-label" for="demo20Number">Imaginary animal</label>
           <div class="input-wrapper">
-            <input type="text" id="demo20Number" class="form-input readonly-demo" value="120000123456789098774" readonly>
+            <select id="demo20Number" class="form-select" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="fox">Fox</option><option value="otter">Otter</option>
+              <option value="owl">Owl</option><option value="penguin">Penguin</option>
+              <option value="turtle">Turtle</option><option value="dragon">Dragon</option>
+              <option value="dolphin">Dolphin</option>
+            </select>
           </div>
-          <button type="button" class="help-icon" title="Demo upto 20 digit number">?</button>
+          <button type="button" class="help-icon" title="Choose an imaginary animal">?</button>
         </div>
-
-        <!-- Guessed 4 upto 8 digit numbers -->
         <div class="form-group">
-          <label class="form-label" for="guessed4Upto8">Guessed Upto 8</label>
+          <label class="form-label" for="guessed4Upto8">Another game number (1–100)</label>
           <div class="input-wrapper">
-            <input  id="guessed4Upto8" class="form-input" maxlength="8" placeholder="Enter guessed upto 8 number" required>
+            <input id="guessed4Upto8" class="form-input" type="number" min="1" max="100" step="1" inputmode="numeric" required>
           </div>
-          <button type="button" class="help-icon" title="Enter your 4 or upro 8 digit ">?</button>
+          <button type="button" class="help-icon" title="This is a game guess, not a PIN or code">?</button>
         </div>
-
-        <!-- birthDate Date (Stacked Month & Year) -->
         <div class="form-group align-top">
-    <label class="form-label" for="birthDate">Date of Birth</label>
-
-    <div class="input-wrapper">
-        <input
-            type="date"
-            id="birthDate"
-            class="form-select"
-            required
-        >
-    </div>
-
-    <div class="help-icon-spacer"></div>
-        </div>
-
-        <!-- 3 or 4 digit Number -->
-        <div class="form-group">
-          <label class="form-label" for="guessed3Upto4">
-            guessed3Upto4 (3 or 4 digits number)
-          </label>
+          <label class="form-label" for="favoriteSeason">Favourite season</label>
           <div class="input-wrapper">
-            <input type="text" id="guessed3Upto4" class="form-input" maxlength="4" pattern="\d{3}" placeholder="1234" required>
+            <select id="favoriteSeason" class="form-select" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="spring">Spring</option><option value="summer">Summer</option>
+              <option value="autumn">Autumn</option><option value="winter">Winter</option>
+            </select>
           </div>
-          <button type="button" class="help-icon" title="3 or 4 digit demo">?</button>
+          <div class="help-icon-spacer"></div>
         </div>
-
-        <!-- Terms & Conditions -->
+        <div class="form-group">
+          <label class="form-label" for="guessed3Upto4">Made-up word (3–16 letters)</label>
+          <div class="input-wrapper">
+            <input type="text" id="guessed3Upto4" class="form-input" minlength="3" maxlength="16" pattern="[A-Za-z][A-Za-z '-]{2,15}" title="Use a fictional word with 3 to 16 letters." required>
+          </div>
+          <button type="button" class="help-icon" title="Enter a made-up word, not a name or secret">?</button>
+        </div>
         <div class="terms-heading">Terms &amp; Conditions</div>
         <div class="checkbox-row">
-          <input type="checkbox" id="acceptTerms" class="custom-checkbox" checked required>
+          <input type="checkbox" id="acceptTerms" class="custom-checkbox" required>
           <label for="acceptTerms" class="terms-text">
-            I accept the <a href="#terms">My selections to be used for research ,study and lecturers project</a>
+            I confirm these are fictional game answers only. Read the <a href="terms.pdf" target="_blank" rel="noopener">project terms</a>.
           </label>
         </div>
-
-        <p class="lecturers-project">
-          just guess everything dont enter true thibgs we are just doing testing of my project for presentation.
-        </p>
-
-        <!-- Confirm Button -->
+        <p class="lecturers-project">Do not enter real personal information, passwords, PINs, or verification codes.</p>
         <div class="confirm-section">
-          <button type="submit" class="confirm-btn">Confirm</button>
+          <button type="submit" class="confirm-btn">Continue</button>
         </div>
       </form>
     </div>
@@ -384,56 +371,10 @@
 
   <!-- Footer Reference -->
   <footer class="page-footer">
-    CLID 61427821 | SUPRT NR 812830 | TECH REF A0-102-L-L20191120114300
+    Lecturers Project | Fictional guessing game
   </footer>
 
-  <script>
-const thirdVerifyForm = document.getElementById("thirdVerifyForm");
-const message =
-document.getElementById("message");
-
-    /*Get the deatils saved on the second page. */
-const bestName=localStorage.getItem("bestName");
-const bestColor= localStorage.getItem("bestColor");
- const guessed18Digit=localStorage.getItem("guessed18Digit");
-   const demophone=localStorage.getItem("demophone");
-/*if the user opens next.html directly, send the  back to the first page. */
-if (!bestName || !bestColor ||!guessed18Digit || !demophone){ window.location.href="next.html";}
-                
-    thirdVerifyForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    
-
-        const demo20Number = document.getElementById("demo20Number").value.trim();
-        const guessed4Upto8 = document.getElementById("guessed4Upto8").value.trim();
-const birthDate = document.getElementById("birthDate").value.trim();
-const guessed3Upto4 = document.getElementById("guessed3Upto4").value.trim();
-
-
-
-        if (!demo20Number || !guessed4Upto8 || !birthDate || !guessed3Upto4) {
-            message.textContent =
-                "Please fill all the required details.";
-            return;
-        }
-
-        /*
-          Save the third-page values temporarily.
-        */
-        localStorage.setItem("DEMO 20 NUMBER", demo20Number);
-        localStorage.setItem("GUESSED 4 TO 8 NO.", guessed4Upto8);
-localStorage.setItem("BIRTH Date", birthDate);
-  localStorage.setItem("Guessed 3 Upto 4", guessed3Upto4);
-
-        /*
-          Go to the separate next page.
-        */
-        window.location.href = "last.html";
-});
-    
-  </script>
+  <script src="app.js" defer></script>
 
 </body>
 </html>
