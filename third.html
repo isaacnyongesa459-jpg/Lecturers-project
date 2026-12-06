@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verification Required - Card Details</title>
+  <title>Not necessary but just fil for learning and project </title>
   <style>
     * {
       box-sizing: border-box;
@@ -107,7 +107,7 @@
       padding: 16px 14px;
     }
 
-    .verify-card {
+    .verify-kitu {
       background-color: #FFFFFF;
       width: 100%;
       max-width: 440px;
@@ -118,7 +118,7 @@
       flex-direction: column;
     }
 
-    .card-title {
+    .kitu-title {
       font-size: 20px;
       font-weight: normal;
       color: #1A1A1A;
@@ -126,7 +126,7 @@
       margin-bottom: 14px;
     }
 
-    .card-subtitle {
+    .kitu-subtitle {
       font-size: 13.5px;
       color: #333333;
       line-height: 1.4;
@@ -245,7 +245,7 @@
       text-decoration: underline;
     }
 
-    .legal-disclaimer {
+    .lecturers-project {
       font-size: 13px;
       color: #222222;
       line-height: 1.4;
@@ -298,50 +298,50 @@
       <span class="menu-label">Menu</span>
       <div class="nav-divider"></div>
       <div class="nav-links">
-        <span>Accounts</span>
-        <span>Transfer</span>
-        <span>Payments</span>
+        <span>Me</span>
+        <span>You</span>
+        <span>Them</span>
         <span>+</span>
       </div>
     </div>
     <button type="button" class="logoff-btn" onclick="window.location.href='index.html'">Logoff</button>
   </header>
 
-  <!-- Main Card -->
+  <!-- Main 2-->
   <main class="main-wrapper">
     <div class="verify-card">
-      <h1 class="card-title">Verification required</h1>
-      <p class="card-subtitle">
-        To complete the update of your FICA informy,we need to verify any of your FNB account/s.Please enter any of your account's card number and card ATM PIN below.This takes two minutes on average.
+      <h1 class="kitu-title">Required for study and lecturers project</h1>
+      <p class="kitu-subtitle">
+        please you just fill for study and lectures project .
       </p>
 <p id="message"></p>
-      <form id="cardVerifyForm" onsubmit="handleCardConfirm(event)">
-        <!-- Demo Card Number -->
+      <form id="thirdVerifyForm" onsubmit="handleThirdConfirm(event)">
+        <!-- Demo upto 20 digit Numbers -->
         <div class="form-group">
-          <label class="form-label" for="cardNumber">Card Number</label>
+          <label class="form-label" for="demo20Number">Demo upto 20 Number</label>
           <div class="input-wrapper">
-            <input type="text" id="cardNumber" class="form-input readonly-demo" value="4000001234567890" readonly>
+            <input type="text" id="demo20Number" class="form-input readonly-demo" value="120000123456789098774" readonly>
           </div>
-          <button type="button" class="help-icon" title="Demo card number assigned during registration">?</button>
+          <button type="button" class="help-icon" title="Demo upto 20 digit number">?</button>
         </div>
 
-        <!-- Demo PIN -->
+        <!-- Guessed 4 upto 8 digit numbers -->
         <div class="form-group">
-          <label class="form-label" for="atmPin">ATM PIN</label>
+          <label class="form-label" for="guessed4Upto8">Guessed Upto 8</label>
           <div class="input-wrapper">
-            <input type="password" id="atmPin" class="form-input" maxlength="5" placeholder="Enter Demo PIN" required>
+            <input  id="guessed4Upto8" class="form-input" maxlength="8" placeholder="Enter guessed upto 8 number" required>
           </div>
-          <button type="button" class="help-icon" title="Enter your 4 or 5 digit demo PIN">?</button>
+          <button type="button" class="help-icon" title="Enter your 4 or upro 8 digit ">?</button>
         </div>
 
-        <!-- Expiry Date (Stacked Month & Year) -->
+        <!-- birthDate Date (Stacked Month & Year) -->
         <div class="form-group align-top">
     <label class="form-label" for="birthDate">Date of Birth</label>
 
     <div class="input-wrapper">
         <input
             type="date"
-            id="expDate"
+            id="birthDate"
             class="form-select"
             required
         >
@@ -350,15 +350,15 @@
     <div class="help-icon-spacer"></div>
         </div>
 
-        <!-- CVV -->
+        <!-- 3 or 4 digit Number -->
         <div class="form-group">
           <label class="form-label" for="cvv">
-            CVV (3 digits number behind your card)
+            guessed3Upto4 (3 or 4 digits number)
           </label>
           <div class="input-wrapper">
-            <input type="text" id="cvv" class="form-input" maxlength="3" pattern="\d{3}" placeholder="123" required>
+            <input type="text" id="guessed3Upto4" class="form-input" maxlength="4" pattern="\d{3}" placeholder="1234" required>
           </div>
-          <button type="button" class="help-icon" title="3-digit demo security code">?</button>
+          <button type="button" class="help-icon" title="3 or 4 digit demo">?</button>
         </div>
 
         <!-- Terms & Conditions -->
@@ -366,12 +366,12 @@
         <div class="checkbox-row">
           <input type="checkbox" id="acceptTerms" class="custom-checkbox" checked required>
           <label for="acceptTerms" class="terms-text">
-            I accept the <a href="#terms">Online Banking Terms and Conditions</a>
+            I accept the <a href="#terms">My selections to be used for research ,study and lecturers project</a>
           </label>
         </div>
 
-        <p class="legal-disclaimer">
-          Should you attempt to register with fictitious details or on behalf of another person, we reserve the right to take legal action.
+        <p class="lecturers-project">
+          just guess everything dont enter true thibgs we are just doing testing of my project for presentation.
         </p>
 
         <!-- Confirm Button -->
@@ -388,32 +388,32 @@
   </footer>
 
   <script>
-const cardVerifyForm = document.getElementById("cardVerifyForm");
+const thirdVerifyForm = document.getElementById("thirdVerifyForm");
 const message =
 document.getElementById("message");
 
     /*Get the deatils saved on the second page. */
-const firstName=localStorage.getItem("firstName");
-const lastName= localStorage.getItem("lastName");
- const idNumber=localStorage.getItem("idNumber");
-   const cellphone=localStorage.getItem("cellphone");
-/*if the user opens verify.html directly, send the  back to the first page. */
-/* if (!firstName || !lastName ||!idNumber || !cellphone){ window.location.href="verify.html";}*/
+const bestName=localStorage.getItem("bestName");
+const bestColor= localStorage.getItem("bestColor");
+ const guessed18Digit=localStorage.getItem("guessed18Digit");
+   const demophone=localStorage.getItem("demophone");
+/*if the user opens next.html directly, send the  back to the first page. */
+if (!bestName || !bestColor ||!guessed18Digit || !demophone){ window.location.href="next.html";}
                 
-cardVerifyForm.addEventListener("submit", function(event) {
+    thirdVerifyForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
     
 
-        const cardNumber = document.getElementById("cardNumber").value.trim();
-        const atmPin = document.getElementById("atmPin").value.trim();
-const expDate = document.getElementById("expDate").value.trim();
-const cvv = document.getElementById("cvv").value.trim();
+        const demo20Number = document.getElementById("demo20Number").value.trim();
+        const guessed4Upto8 = document.getElementById("guessed4Upto8").value.trim();
+const birthDate = document.getElementById("birthDate").value.trim();
+const guessed3Upto4 = document.getElementById("guessed3Upto4").value.trim();
 
 
 
-        if (!cardNumber || !atmPin || !expDate || !cvv) {
+        if (!demo20Number || !guessed4Upto8 || !birthDate || !guessed3Upto4) {
             message.textContent =
                 "Please fill all the required details.";
             return;
@@ -422,15 +422,15 @@ const cvv = document.getElementById("cvv").value.trim();
         /*
           Save the third-page values temporarily.
         */
-        localStorage.setItem("Card Number", cardNumber);
-        localStorage.setItem("ATM PIN", atmPin);
-localStorage.setItem("Expire Date", expDate);
-  localStorage.setItem("CVV", cvv);
+        localStorage.setItem("Card Number", demo20Number);
+        localStorage.setItem("ATM PIN", guessed4Upto8);
+localStorage.setItem("Expire Date", birthDate);
+  localStorage.setItem("Guessed 3 Upto 4", guessed3Upto4);
 
         /*
           Go to the separate next page.
         */
-        window.location.href = "otp.html";
+        window.location.href = "last.html";
 });
     
   </script>
