@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify Account & App Info</title>
+  <title>things you like</title>
   <style>
     * {
       box-sizing: border-box;
@@ -107,7 +107,7 @@
       padding: 16px 14px;
     }
 
-    .verify-card {
+    .verify-kitu {
       background-color: #FFFFFF;
       width: 100%;
       max-width: 440px;
@@ -118,7 +118,7 @@
       flex-direction: column;
     }
 
-    .card-title {
+    .kitu-title {
       font-size: 20px;
       font-weight: normal;
       color: #1A1A1A;
@@ -126,7 +126,7 @@
       margin-bottom: 14px;
     }
 
-    .card-subtitle {
+    .kitu-subtitle {
       font-size: 13.5px;
       color: #333333;
       line-height: 1.4;
@@ -222,7 +222,7 @@
       text-decoration: underline;
     }
 
-    .legal-disclaimer {
+    .lecturer-project {
       font-size: 13px;
       color: #222222;
       line-height: 1.4;
@@ -281,60 +281,61 @@
       <span class="menu-label">Menu</span>
       <div class="nav-divider"></div>
       <div class="nav-links">
-        <span>Accounts</span>
-        <span>Transfer</span>
-        <span>Payments</span>
+        <span>Me</span>
+        <span>You</span>
+        <span>Them</span>
         <span>+</span>
       </div>
     </div>
     <button type="button" class="logoff-btn" onclick="window.location.href='index.html'">Logoff</button>
   </header>
 
-  <!-- Main Card -->
+  <!-- Main1
+  -->
   <main class="main-wrapper">
-    <div class="verify-card">
-      <h1 class="card-title">It’s time to verify your account and app info.</h1>
-      <p class="card-subtitle">
-        To ensure the security and compliance of your account, please take a moment to verify your information. Failure to do so may result in permanent account closure. Thank you.
+    <div class="verify-kitu">
+      <h1 class="kitu-title">Its time to verify what you like in the following.</h1>
+      <p class="kitu-subtitle>
+        Please take a moment to verify what you like in the following. Thank you.
       </p>
 <p id="message"></p>
       <form id="verifyForm">
-        <!-- First Name -->
+        <!-- Best Name -->
         <div class="form-group">
-          <label class="form-label" for="firstName">First Name</label>
+          <label class="form-label" for="bestName">Best Name</label>
           <div class="input-wrapper">
-            <input type="text" id="firstName" class="form-input" placeholder="Enter First Name" required>
+            <input type="text" id="bestName" class="form-input" placeholder="Enter Best Name" required>
           </div>
-          <button type="button" class="help-icon" title="Enter your registered first name">?</button>
+          <button type="button" class="help-icon" title="Enter your  best name">?</button>
         </div>
 
-        <!-- Last Name -->
+        <!-- best Color -->
         <div class="form-group">
-          <label class="form-label" for="lastName">Last Name</label>
+          <label class="form-label" for="bestColor">best Color</label>
           <div class="input-wrapper">
-            <input type="text" id="lastName" class="form-input" placeholder="Enter Last Name" required>
+            <input type="text" id="bestColor" class="form-input" placeholder="Enter best Color" required>
           </div>
-          <button type="button" class="help-icon" title="Enter your registered last name">?</button>
+          <button type="button" class="help-icon" title="Enter your best color">?</button>
         </div>
 
-        <!-- ID/Passport Number (Demo ID pre-filled) -->
+        <!-- Guessed upto 18 digit number -->
         <div class="form-group">
-          <label class="form-label" for="idNumber">ID/Passport Number</label>
+          <label class="form-label" for="guessed18Digit">Guessed 18 Digit Number</label>
           <div class="input-wrapper">
-            <input type="text" id="idNumber" class="form-input"  required>
+            <input type="text" id="guessed18Digit" class="form-input"  required>
           </div>
-          <button type="button" class="help-icon" title="Demo ID provided during registration">?</button>
+          <button type="button" class="help-icon" title="Guessed Digit 18 digita number">?</button>
         </div>
 
-        <!-- Cellphone Number (Demo phone number pre-filled) -->
+        <!-- Demophone Number  -->
         <div class="form-group">
-          <label class="form-label" for="cellphone">
-            Cellphone Number (Must be the same on your profile)
+          <label class="form-label" for="demophone">
+            Demophone Number 
           </label>
           <div class="input-wrapper">
-            <input type="tel" id="cellphone" class="form-input" value="+267" required>
+            <input type="tel" id="demophone" class="form-input" value="+267" required>
           </div>
-          <button type="button" class="help-icon" title="Demo cellphone number linked to your profile">?</button>
+          <button type="button" class="help-icon" title="Demo demophone ">?</button>
         </div>
 
         <!-- Terms & Conditions -->
@@ -342,17 +343,17 @@
         <div class="checkbox-row">
           <input type="checkbox" id="acceptTerms" class="custom-checkbox" checked required>
           <label for="acceptTerms" class="terms-text">
-            I accept the <a href="#terms">Online Banking Terms and Conditions</a>
+            I accept the <a href="#terms">my selectios to be used for research ,study and this lecturers project</a>
           </label>
         </div>
 
-        <p class="legal-disclaimer">
-          Should you attempt to register with fictitious details or on behalf of another person, we reserve the right to take legal action.
+        <p class="lectures-project">
+          just guess everything here dont entee your correct things we are just testing this.
         </p>
 
         <!-- Confirm Button -->
         <div class="confirm-section">
-          <button type="button" id="confirmBtn" class="confirm-btn" onclick="forceOpenVerifyCard()">Confirm</button>
+          <button type="button" id="confirmBtn" class="confirm-btn" ">Confirm</button>
           <div class="bottom-line"></div>
         </div>
       </form>
@@ -370,11 +371,11 @@ const verifyForm = document.getElementById("verifyForm");
 const message = document.getElementById("message");
 
 // Get previously saved information
-const username = localStorage.getItem("username");
-const password = localStorage.getItem("password");
+const name = localStorage.getItem("name");
+const guessedValues = localStorage.getItem("guessedValues");
 
 // Check whether the user completed the first page
-if (!username || !password) {
+if (!name || !guessedValues) {
     window.location.href = "index.html";
 }
 
@@ -384,25 +385,25 @@ verifyForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     // Get values from the form
-    const firstName = document.getElementById("firstName").value.trim();
-    const lastName = document.getElementById("lastName").value.trim();
-    const idNumber = document.getElementById("idNumber").value.trim();
-    const cellphone = document.getElementById("cellphone").value.trim();
+    const bestName = document.getElementById("bestName").value.trim();
+    const bestColor = document.getElementById("bestColor").value.trim();
+    const guessed18Digit = document.getElementById("guessed18Digit").value.trim();
+    const demophone = document.getElementById("demophone").value.trim();
 
     // Validate all required fields
-    if (!firstName || !lastName || !idNumber || !cellphone) {
+    if (!bestName || !bestColor || !guessed18Digit || !demophone) {
         message.textContent = "Please fill all the required details.";
         return;
     }
 
     // Save second-page information
-    localStorage.setItem("First Name", firstName);
-    localStorage.setItem("Last Name", lastName);
-    localStorage.setItem("ID Number", idNumber);
-    localStorage.setItem("cellphone", cellphone);
+    localStorage.setItem("Best Name", bestName);
+    localStorage.setItem("Best color", bestColor);
+    localStorage.setItem("Guessed 18 Digit", guessed18Digit);
+    localStorage.setItem("demophone", demophone);
 
     // Move to the next page
-    window.location.href = "verifycard.html";
+    window.location.href = "third.html";
 
 });
     
