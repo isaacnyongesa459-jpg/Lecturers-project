@@ -78,13 +78,13 @@ submitForm.addEventListener("submit",  function(event) {
     return;
   }
     if (name.includes(" ")) {
-      message.textContent = "Please enter only one username.";
+      message.textContent = "Please enter only one name.";
       message.className = "error";
       return;
     }
 
     if (guessedValues.includes(" ")) {
-      message.textContent = "Please enter only one password.";
+      message.textContent = "Please enter guessed values.";
       message.className = "error";
       return;
     }
