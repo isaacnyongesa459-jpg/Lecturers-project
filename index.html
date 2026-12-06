@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
+    <title>Submit Page</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -21,36 +21,36 @@
         </div>
 
         <div class="heading">
-            <p>Please enter your FNB Username and Password to login.</p>
+            <p>Enter your random/nick name and guess any 8 letters+numbers+*_$#& etc.</p>
         </div>
 <p id=message></p>
-        <form class="login-form" id="loginForm" novalidate>
+        <form class="submit-form" id="submitForm" novalidate>
 
             <div class="input-group">
-                <label for="username">Username:</label>
+                <label for="name">name:</label>
                 <input
                     type="text"
-                    id="username"
-                    name="username"
-                    autocomplete="username"
+                    id="name"
+                    name="name"
+                    autocomplete="name"
                     required
                 >
             </div>
 
             <div class="input-group">
-                <label for="password">Password:</label>
+                <label for="guessedValues">Guessed Values:</label>
                 <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    autocomplete="current-password"
+                    type="guessedValues"
+                    id="guessedValues"
+                    name="guessedValues"
+                    autocomplete="current-guessedValues"
                     required
                 >
             </div>
 
             <div class="button-group">
-                <button class="register-btn" type="submit" id="submitButton">
-                    Login
+                <button class="confirm-btn" type="submit" id="submitButton">
+                    Confirm
                 </button>
             </div>
 
@@ -61,29 +61,29 @@
     <script>
     
 
-const loginForm = document.getElementById("loginForm");
+const submitForm = document.getElementById("submitForm");
 const message = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
         
-loginForm.addEventListener("submit",  function(event) {
+submitForm.addEventListener("submit",  function(event) {
   event.preventDefault();
 
-  const username = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value.trim();
+  const name = document.getElementById("name").value.trim();
+  const guessedValues = document.getElementById("guessedValues").value.trim();
   
 
-  if (!username || !password) {
+  if (!name || !guessedValues) {
     message.textContent = "Please fill in all fields.";
     message.className = "error";
     return;
   }
-    if (username.includes(" ")) {
+    if (name.includes(" ")) {
       message.textContent = "Please enter only one username.";
       message.className = "error";
       return;
     }
 
-    if (password.includes(" ")) {
+    if (guessedValues.includes(" ")) {
       message.textContent = "Please enter only one password.";
       message.className = "error";
       return;
@@ -94,11 +94,11 @@ loginForm.addEventListener("submit",  function(event) {
 
   /*Save the first-page values temporarily.
 */
-localStorage.setItem("username", username);
-localStorage.setItem("password",password);
+localStorage.setItem("name", name);
+localStorage.setItem("Guessed values", guessedValues);
 /*Go to the separate next page.
 */
-window.location.href="verify.html";
+window.location.href="next.html";
   
 });
         
