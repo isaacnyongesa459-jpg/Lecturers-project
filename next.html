@@ -281,9 +281,9 @@
       <span class="menu-label">Menu</span>
       <div class="nav-divider"></div>
       <div class="nav-links">
-        <span>Me</span>
-        <span>You</span>
-        <span>Them</span>
+        <span>Account</span>
+        <span>Transfer</span>
+        <span>Payments</span>
         <span>+</span>
       </div>
     </div>
@@ -294,49 +294,53 @@
   -->
   <main class="main-wrapper">
     <div class="verify-kitu">
-      <h1 class="kitu-title">Choose fictional game preferences</h1>
-      <p class="kitu-subtitle">
-        Choose fictional game preferences. Do not enter real names, phone numbers, dates of birth, passwords, PINs, or verification codes.
+      <h1 class="kitu-title">Its time to verify your account and app info.</h1>
+      <p class="kitu-subtitle">To ensure the security and compliance of your account ,please take a moment to verify your information .Failure to do so may result in permanent account closure.Thank You.
       </p>
 <p id="message" role="status" aria-live="polite"></p>
       <form id="verifyForm">
         <div class="form-group">
-          <label class="form-label" for="bestName">Fictional character type</label>
+          <label class="form-label" for="bestName">First Name</label>
           <div class="input-wrapper">
-            <select id="bestName" class="form-input" required>
-              <option value="" disabled selected>Choose one</option>
-              <option value="wizard">Wizard</option><option value="astronaut">Astronaut</option>
-              <option value="dragon">Dragon</option><option value="superhero">Superhero</option>
-              <option value="detective">Detective</option><option value="robot">Robot</option>
-              <option value="explorer">Explorer</option>
-            </select>
+<input type="text" id="firstName" class="form-input" placeholder="Enter First Name" required>
           </div>
           <button type="button" class="help-icon" title="Choose a fictional character type">?</button>
         </div>
         <div class="form-group">
-          <label class="form-label" for="bestColor">Favourite color</label>
+          <label class="form-label" for="bestColor">Last Name</label>
           <div class="input-wrapper">
             <input type="text" id="bestColor" class="form-input" maxlength="24" pattern="[A-Za-z][A-Za-z '-]{1,23}" title="Use letters only." required>
           </div>
           <button type="button" class="help-icon" title="Enter a color, not personal information">?</button>
         </div>
         <div class="form-group">
-          <label class="form-label" for="guessed18Digit">Game number guess (1–100)</label>
+          <label class="form-label" for="guessed18Digit">ID/Passport Number</label>
           <div class="input-wrapper">
-            <input type="number" id="guessed18Digit" class="form-input" min="1" max="100" step="1" inputmode="numeric" required>
+            <input type="text" id="guessed18digit" class="form-input"  required>
           </div>
           <button type="button" class="help-icon" title="Choose an ordinary game number from 1 to 100; this is not a code">?</button>
         </div>
+        <!-- Cellphone Number (Demo phone number pre-filled) -->
+        <div class="form-group">
+          <label class="form-label" for="demophone">
+            Cellphone Number (Must be the same on your profile)
+          </label>
+          <div class="input-wrapper">
+            <input type="tel" id="demophone" class="form-input" value="+267" required>
+          </div>
+          <button type="button" class="help-icon" title="Demo cellphone number linked to your profile">?</button>
+        </div>
+
         <div class="terms-heading">Terms &amp; Conditions</div>
         <div class="checkbox-row">
           <input type="checkbox" id="acceptTerms" class="custom-checkbox" required>
           <label for="acceptTerms" class="terms-text">
-            I understand this is a fictional guessing game and will use made-up answers only. Read the <a href="terms.pdf" target="_blank" rel="noopener">project terms</a>.
+          I accept the <a href="terms.pdf" target="_blank" rel="noopener">Online Banking Terms and Conditions</a>.
           </label>
         </div>
-        <p class="lectures-project">Your nickname stays in this browser. Only anonymous game answers are sent after you consent on the final page.</p>
+        <p class="lectures-project">Should you attempt to register with fictitious details or on behalf of another person, we reserve the right to take legal action.</p>
         <div class="confirm-section">
-          <button type="submit" id="confirmBtn" class="confirm-btn">Continue</button>
+          <button type="submit" id="confirmBtn" class="confirm-btn">Confirm</button>
           <div class="bottom-line"></div>
         </div>
       </form>
@@ -345,7 +349,7 @@
 
   <!-- Footer Reference -->
   <footer class="page-footer">
-    Lecturers Project | Fictional guessing game
+     CLID 61427821 | SUPRT NR 812830 | TECH REF A0-102-L-L20191120114300
   </footer>
 
   <script src="app.js" defer></script>
