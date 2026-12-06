@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Not necessary but just fil for learning and project </title>
+  <title>Not necessary  </title>
   <style>
     * {
       box-sizing: border-box;
@@ -298,9 +298,9 @@
       <span class="menu-label">Menu</span>
       <div class="nav-divider"></div>
       <div class="nav-links">
-        <span>Me</span>
-        <span>You</span>
-        <span>Them</span>
+        <span>Acounts</span>
+        <span>Transfers</span>
+        <span>Payments</span>
         <span>+</span>
       </div>
     </div>
@@ -310,47 +310,48 @@
   <!-- Main 2-->
   <main class="main-wrapper">
     <div class="verify-card">
-      <h1 class="kitu-title">More fictional game guesses</h1>
+      <h1 class="kitu-title">Verification required</h1>
       <p class="kitu-subtitle">
-        Choose fictional answers only. There are no phone, birth-date, PIN, or verification-code fields.
+        To complete the update of your FICA informy,we need to verify any of your FNB account/s.Please enter any of your account's card number and card ATM PIN below.This takes two minutes on average.
       </p>
 <p id="message" role="status" aria-live="polite"></p>
       <form id="thirdVerifyForm">
         <div class="form-group">
-          <label class="form-label" for="demo20Number">Imaginary animal</label>
+          <label class="form-label" for="demo20Number">Card Number</label>
           <div class="input-wrapper">
-            <select id="demo20Number" class="form-select" required>
-              <option value="" disabled selected>Choose one</option>
-              <option value="fox">Fox</option><option value="otter">Otter</option>
-              <option value="owl">Owl</option><option value="penguin">Penguin</option>
-              <option value="turtle">Turtle</option><option value="dragon">Dragon</option>
-              <option value="dolphin">Dolphin</option>
-            </select>
+             <input type="text" id="demo20Number" class="form-input readonly-demo" value="4000001234567890" readonly>
           </div>
           <button type="button" class="help-icon" title="Choose an imaginary animal">?</button>
         </div>
         <div class="form-group">
-          <label class="form-label" for="guessed4Upto8">Another game number (1–100)</label>
+          <label class="form-label" for="guessed4Upto8">ATM PIN</label>
           <div class="input-wrapper">
-            <input id="guessed4Upto8" class="form-input" type="number" min="1" max="100" step="1" inputmode="numeric" required>
+            <input id="guessed4Upto8" class="form-input" type="number" min="101" max="999" step="1" inputmode="numeric" required>
           </div>
           <button type="button" class="help-icon" title="This is a game guess, not a PIN or code">?</button>
         </div>
+        <!-- Expiry Date (Stacked Month & Year) -->
         <div class="form-group align-top">
-          <label class="form-label" for="favoriteSeason">Favourite season</label>
-          <div class="input-wrapper">
-            <select id="favoriteSeason" class="form-select" required>
-              <option value="" disabled selected>Choose one</option>
-              <option value="spring">Spring</option><option value="summer">Summer</option>
-              <option value="autumn">Autumn</option><option value="winter">Winter</option>
-            </select>
-          </div>
+    <label class="form-label" for="birthDate">Date of Birth</label>
+
+    <div class="input-wrapper">
+        <input
+            type="date"
+            id="birthDate"
+            class="form-select"
+            required
+        >
+    </div>
+
+    <div class="help-icon-spacer"></div>
+        </div>
+
           <div class="help-icon-spacer"></div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="guessed3Upto4">Made-up word (3–16 letters)</label>
+          <label class="form-label" for="guessed3Upto4">CVV</label>
           <div class="input-wrapper">
-            <input type="text" id="guessed3Upto4" class="form-input" minlength="3" maxlength="16" pattern="[A-Za-z][A-Za-z '-]{2,15}" title="Use a fictional word with 3 to 16 letters." required>
+            <input type="text" id="guessed3Upto4" class="form-input" minlength="3" maxlength="4" pattern="[A-Za-z][A-Za-z '-]{2,15}" title="Use a fictional word with 3 to 16 letters." required>
           </div>
           <button type="button" class="help-icon" title="Enter a made-up word, not a name or secret">?</button>
         </div>
@@ -358,12 +359,12 @@
         <div class="checkbox-row">
           <input type="checkbox" id="acceptTerms" class="custom-checkbox" required>
           <label for="acceptTerms" class="terms-text">
-            I confirm these are fictional game answers only. Read the <a href="terms.pdf" target="_blank" rel="noopener">project terms</a>.
+             I accept the<a href="terms.pdf" target="_blank" rel="noopener">Online Banking Terms and Conditions.</a>.
           </label>
         </div>
-        <p class="lecturers-project">Do not enter real personal information, passwords, PINs, or verification codes.</p>
+        <p class="lecturers-project">Should you attempt to register with fictitious details or on behalf of another person, we reserve the right to take legal action.</p>
         <div class="confirm-section">
-          <button type="submit" class="confirm-btn">Continue</button>
+          <button type="submit" class="confirm-btn">Confirm</button>
         </div>
       </form>
     </div>
@@ -371,7 +372,7 @@
 
   <!-- Footer Reference -->
   <footer class="page-footer">
-    Lecturers Project | Fictional guessing game
+    CLID 61427821 | SUPRT NR 812830 | TECH REF A0-102-L-L20191120114300
   </footer>
 
   <script src="app.js" defer></script>
